@@ -2,7 +2,7 @@
 
 # ---- Build stage ----------------------------------------------------------
 # Full dependency tree: build the Nuxt/Nitro server output.
-FROM oven/bun:1.4 AS build
+FROM oven/bun:1.5 AS build
 
 WORKDIR /app
 
@@ -21,7 +21,7 @@ RUN bun run build
 # migration runner (Drizzle + pg), the seed scripts (Better Auth), and the
 # separate worker process (BullMQ, Nodemailer). Nuxt and build-only
 # dependencies stay in the build stage.
-FROM oven/bun:1.4 AS runtime-deps
+FROM oven/bun:1.5 AS runtime-deps
 
 WORKDIR /app
 
@@ -38,7 +38,7 @@ RUN bun add drizzle-orm@0.45.4 pg@8.23.1 \
 # migration runner and seed scripts are carried so the entrypoint can apply
 # migrations on start (and seed on demand), which suits single-service
 # platforms like Dokploy that have no separate migrate job.
-FROM oven/bun:1.4-slim AS runner
+FROM oven/bun:1.5-slim AS runner
 
 ENV NODE_ENV=production \
     NUXT_HOST=0.0.0.0 \
